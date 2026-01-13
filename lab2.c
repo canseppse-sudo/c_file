@@ -1,0 +1,26 @@
+#include <stdio.h>
+
+char name[50];
+int age;
+int main (){
+    printf("Enter Name:");
+    scanf("%s", &name);
+    printf("Enter age:");
+    scanf("%s", &age);
+
+
+    FILE *fp;
+    fp = fopen("file2.txt","a");
+
+    if(fp == NULL){
+        printf("เปิดไฟล์ไม่ได้");
+        return 1;
+    }
+
+    fprintf(fp, "-----------------\n");
+    fprintf(fp, "Name = %s\n", name);
+    
+   
+
+    fclose(fp);
+}
